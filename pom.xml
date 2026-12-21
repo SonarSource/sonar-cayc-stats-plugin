@@ -39,7 +39,29 @@
     <orchestrator.version>5.1.0.2254</orchestrator.version>
     <skipFrontendTests>false</skipFrontendTests>
     <license.name>GNU LGPL v3</license.name>
+    <!-- Test-only transitive dependencies pinned to patched versions (Orchestrator/Selenide ship older ones) -->
+    <jackson.version>2.23.1</jackson.version>
+    <netty.version>4.1.142.Final</netty.version>
   </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>com.fasterxml.jackson</groupId>
+        <artifactId>jackson-bom</artifactId>
+        <version>${jackson.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>io.netty</groupId>
+        <artifactId>netty-bom</artifactId>
+        <version>${netty.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
 
   <dependencies>
     <dependency>
@@ -97,7 +119,7 @@
     <dependency>
       <groupId>org.postgresql</groupId>
       <artifactId>postgresql</artifactId>
-      <version>42.5.1</version>
+      <version>42.7.15</version>
       <scope>test</scope>
     </dependency>
     <dependency>
